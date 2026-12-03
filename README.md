@@ -623,6 +623,30 @@ GitHub Actions (`.github/workflows/`):
 - Dependabot opens one grouped update PR a month for the actions and
   `html-validate`.
 
+## Knight minigame (homepage)
+
+The "Play" button next to the homepage buttons ("Jogar" in Portuguese)
+brings a small pixel-art knight onto the page. He walks after the cursor
+anywhere on the homepage; on a phone he walks to wherever you tap. He
+says hello in a speech bubble when he arrives, kicks up a little dust
+while walking (not in lite mode), and is mirrored when he walks left.
+Press the button again ("Stop"), the Stop pill at the bottom, or Esc to
+send him away.
+
+- Nothing runs and nothing is downloaded until someone presses Play.
+  He's drawn on a see-through layer that never catches clicks, so every
+  link and button still works while he walks.
+- Code: "Knight minigame" in `script.js` (settings in `const KNIGHT`:
+  speed, how close he stops to the cursor, frame size).
+- **Art: `images/game/knight.png`** - one sprite sheet, 6 frames side by
+  side, each **16 px wide x 18 px tall**, facing **right**, in this
+  order: idle 1, idle 2, walk 1, walk 2, walk 3, walk 4 (96 x 18 px in
+  total, transparent background). The current knight is a placeholder
+  made in code; redraw him in Aseprite at the same size and layout,
+  export as PNG over that file, and the game uses it - no code changes.
+  For a different frame size, change `frameW` / `frameH` in `KNIGHT`.
+- Texts are in `i18n.js` under `home.play*`.
+
 ## Reading text (sizes, line length, contrast)
 
 Long text follows the usual web-reading guidelines, set once as
