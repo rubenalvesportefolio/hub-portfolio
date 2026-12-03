@@ -638,13 +638,17 @@ send him away.
   link and button still works while he walks.
 - Code: "Knight minigame" in `script.js` (settings in `const KNIGHT`:
   speed, how close he stops to the cursor, frame size).
-- **Art: `images/game/knight.png`** - one sprite sheet, 6 frames side by
-  side, each **16 px wide x 18 px tall**, facing **right**, in this
-  order: idle 1, idle 2, walk 1, walk 2, walk 3, walk 4 (96 x 18 px in
-  total, transparent background). The current knight is a placeholder
-  made in code; redraw him in Aseprite at the same size and layout,
-  export as PNG over that file, and the game uses it - no code changes.
-  For a different frame size, change `frameW` / `frameH` in `KNIGHT`.
+- **Art: `images/game/knight.png`** - one sprite sheet, 12 frames side
+  by side, each **32 px wide x 36 px tall**, facing **right**, in this
+  order: idle 1-4 (breathing, cape and plume drifting), walk 1-8
+  (384 x 36 px in total, transparent background). He's shown at 3x on
+  desktop and 2x on phones (`scale` / `scalePhone`). The knight was
+  generated in code (great helm, plume, cape, tabard with a crown and
+  chevron, chainmail, sword) with 3-4 shades per colour; redraw or touch
+  him up in Aseprite at the same size and layout, export as PNG over
+  that file, and the game uses it - no code changes. For a different
+  frame size or frame count, change `frameW` / `frameH` / `idle` /
+  `walk` in `KNIGHT`.
 - Texts are in `i18n.js` under `home.play*`.
 
 ## Reading text (sizes, line length, contrast)

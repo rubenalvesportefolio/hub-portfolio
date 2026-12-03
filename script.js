@@ -1447,20 +1447,24 @@ if (galleryGrid) {
    downloaded until the visitor presses Play; pressing it again, the
    "Stop" pill at the bottom, or Esc sends him away.
 
-   The art is one sprite sheet, images/game/knight.png: 6 frames side by
-   side, each 16 px wide x 18 px tall, facing RIGHT -
-     idle 1, idle 2, walk 1, walk 2, walk 3, walk 4.
+   The art is one sprite sheet, images/game/knight.png: 12 frames side
+   by side, each 32 px wide x 36 px tall, facing RIGHT -
+     idle 1-4 (breathing), walk 1-8.
    Redraw it in Aseprite at the same size and layout and save over the
    file - no code changes needed. (Different size? Change KNIGHT.frameW /
    frameH below.) The game mirrors him when he walks left. */
 const KNIGHT = {
   sprite: 'images/game/knight.png',
-  frameW: 16,
-  frameH: 18,
-  idle: [0, 1],
-  walk: [2, 3, 4, 5],
+  frameW: 32,
+  frameH: 36,
+  idle: [0, 1, 2, 3],
+  walk: [4, 5, 6, 7, 8, 9, 10, 11],
+  idleFps: 3,
+  walkFps: 12,
+  scale: 3, // each sprite pixel = 3 screen pixels (2 on phones)
+  scalePhone: 2,
   speed: 230, // px per second
-  stopDistance: 34, // stops this far from the cursor so he doesn't cover it
+  stopDistance: 44, // stops this far from the cursor so he doesn't cover it
 };
 
 (function knightGame() {
@@ -1484,7 +1488,7 @@ const KNIGHT = {
   const target = { x: 0, y: 0 };
   const dust = [];
 
-  const scale = () => (window.innerWidth < 600 ? 3 : 4);
+  const scale = () => (window.innerWidth < 600 ? KNIGHT.scalePhone : KNIGHT.scale);
   const isLite = () => document.documentElement.dataset.mode === 'lite';
 
   function setLabels() {
@@ -1512,7 +1516,7 @@ const KNIGHT = {
     const w = KNIGHT.frameW * s;
     const h = KNIGHT.frameH * s;
     const frames = knight.walking ? KNIGHT.walk : KNIGHT.idle;
-    const fps = knight.walking ? 10 : 2;
+    const fps = knight.walking ? KNIGHT.walkFps : KNIGHT.idleFps;
     const frame = frames[Math.floor(animTime * fps) % frames.length];
     const x = Math.round(knight.x - w / 2);
     const y = Math.round(knight.y - h);
@@ -1569,7 +1573,7 @@ const KNIGHT = {
       if (!isLite() && dustTime > 0.12) {
         dustTime = 0;
         const s = scale();
-        dust.push({ x: knight.x - knight.facing * 4 * s, y: knight.y - 2 * s, vy: -14, age: 0, life: 0.45 });
+        dust.push({ x: knight.x - knight.facing * 6 * s, y: knight.y - 2 * s, vy: -14, age: 0, life: 0.45 });
       }
     }
     for (let i = dust.length - 1; i >= 0; i -= 1) {
