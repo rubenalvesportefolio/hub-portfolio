@@ -562,6 +562,15 @@ if (TRANSLATIONS) {
 }
 
 // ---- 5. Asset weight + orphans ------------------------------------------------
+// The knight minigame's sprite sheet is named in script.js (KNIGHT.sprite).
+if (files.has(SCRIPT)) {
+  const m = read(SCRIPT).match(/const KNIGHT = \{[\s\S]*?sprite:\s*'([^']+)'/);
+  if (m) {
+    const sprite = resolveLocal(m[1], SCRIPT);
+    referenced.add(sprite);
+    if (!files.has(sprite)) report('error', SCRIPT, lineOf(read(SCRIPT), 'const KNIGHT'), `KNIGHT.sprite "${m[1]}" doesn't exist.`);
+  }
+}
 for (const f of files) {
   const kb = sizeKB(f);
   if (/^images\/.*\.(webp|png|jpe?g|gif|avif)$/i.test(f)) {

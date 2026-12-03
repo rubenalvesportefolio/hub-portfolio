@@ -1441,6 +1441,230 @@ if (galleryGrid) {
   });
 })();
 
+/* ---------- Knight minigame (homepage "Play" button) ----------
+   A little pixel knight that walks after the cursor (or to wherever you
+   tap on a phone) anywhere on the homepage. Nothing runs and nothing is
+   downloaded until the visitor presses Play; pressing it again, the
+   "Stop" pill at the bottom, or Esc sends him away.
+
+   The art is one sprite sheet, images/game/knight.png: 6 frames side by
+   side, each 16 px wide x 18 px tall, facing RIGHT -
+     idle 1, idle 2, walk 1, walk 2, walk 3, walk 4.
+   Redraw it in Aseprite at the same size and layout and save over the
+   file - no code changes needed. (Different size? Change KNIGHT.frameW /
+   frameH below.) The game mirrors him when he walks left. */
+const KNIGHT = {
+  sprite: 'images/game/knight.png',
+  frameW: 16,
+  frameH: 18,
+  idle: [0, 1],
+  walk: [2, 3, 4, 5],
+  speed: 230, // px per second
+  stopDistance: 34, // stops this far from the cursor so he doesn't cover it
+};
+
+(function knightGame() {
+  const button = document.querySelector('[data-knight-play]');
+  if (!button) return;
+  const label = button.querySelector('[data-knight-label]');
+
+  let playing = false;
+  let sprite = null;
+  let canvas = null;
+  let ctx = null;
+  let hud = null;
+  let bubble = null;
+  let bubbleTimer = 0;
+  let raf = 0;
+  let last = 0;
+  let animTime = 0;
+  let dustTime = 0;
+  let lastDrawKey = '';
+  const knight = { x: 0, y: 0, facing: 1, walking: false };
+  const target = { x: 0, y: 0 };
+  const dust = [];
+
+  const scale = () => (window.innerWidth < 600 ? 3 : 4);
+  const isLite = () => document.documentElement.dataset.mode === 'lite';
+
+  function setLabels() {
+    if (label) label.textContent = playing ? t('home.play.stop') : t('home.play');
+    button.setAttribute('aria-pressed', String(playing));
+    if (hud) {
+      hud.querySelector('span').textContent = t('home.play.hud');
+      hud.querySelector('button').textContent = t('home.play.stop');
+    }
+    if (bubble) bubble.textContent = t('home.play.greet');
+  }
+
+  function resize() {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    lastDrawKey = '';
+  }
+
+  function draw() {
+    const s = scale();
+    const w = KNIGHT.frameW * s;
+    const h = KNIGHT.frameH * s;
+    const frames = knight.walking ? KNIGHT.walk : KNIGHT.idle;
+    const fps = knight.walking ? 10 : 2;
+    const frame = frames[Math.floor(animTime * fps) % frames.length];
+    const x = Math.round(knight.x - w / 2);
+    const y = Math.round(knight.y - h);
+    // Skip the redraw when nothing on screen changed (standing still).
+    const key = `${frame}|${x}|${y}|${knight.facing}|${dust.length}|${window.innerWidth}x${window.innerHeight}`;
+    if (key === lastDrawKey) return;
+    lastDrawKey = key;
+
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    // Shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(knight.x, knight.y - s, w * 0.32, s * 1.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Dust puffs
+    dust.forEach((d) => {
+      ctx.fillStyle = `rgba(200, 200, 205, ${Math.max(0, 0.5 * (1 - d.age / d.life))})`;
+      ctx.fillRect(Math.round(d.x), Math.round(d.y), s, s);
+    });
+    // Knight (mirrored when facing left)
+    ctx.save();
+    if (knight.facing < 0) {
+      ctx.translate(x + w, y);
+      ctx.scale(-1, 1);
+      ctx.drawImage(sprite, frame * KNIGHT.frameW, 0, KNIGHT.frameW, KNIGHT.frameH, 0, 0, w, h);
+    } else {
+      ctx.drawImage(sprite, frame * KNIGHT.frameW, 0, KNIGHT.frameW, KNIGHT.frameH, x, y, w, h);
+    }
+    ctx.restore();
+
+    if (bubble) {
+      // Keep the speech bubble inside the window near the edges.
+      const half = bubble.offsetWidth / 2;
+      const bx = Math.min(Math.max(knight.x, half + 8), window.innerWidth - half - 8);
+      bubble.style.transform = `translate(${Math.round(bx)}px, ${Math.round(y - 10)}px) translate(-50%, -100%)`;
+    }
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0);
+    last = now;
+    animTime += dt;
+
+    const dx = target.x - knight.x;
+    const dy = target.y - knight.y;
+    const dist = Math.hypot(dx, dy);
+    knight.walking = dist > KNIGHT.stopDistance;
+    if (knight.walking) {
+      const step = Math.min(dist - KNIGHT.stopDistance, KNIGHT.speed * dt);
+      knight.x += (dx / dist) * step;
+      knight.y += (dy / dist) * step;
+      if (Math.abs(dx) > 2) knight.facing = dx < 0 ? -1 : 1;
+      dustTime += dt;
+      if (!isLite() && dustTime > 0.12) {
+        dustTime = 0;
+        const s = scale();
+        dust.push({ x: knight.x - knight.facing * 4 * s, y: knight.y - 2 * s, vy: -14, age: 0, life: 0.45 });
+      }
+    }
+    for (let i = dust.length - 1; i >= 0; i -= 1) {
+      const d = dust[i];
+      d.age += dt;
+      d.y += d.vy * dt;
+      if (d.age >= d.life) dust.splice(i, 1);
+    }
+    if (bubble && (bubbleTimer -= dt) <= 0) {
+      bubble.remove();
+      bubble = null;
+      lastDrawKey = '';
+    }
+    draw();
+    raf = window.requestAnimationFrame(tick);
+  }
+
+  function onPointer(event) {
+    target.x = event.clientX;
+    target.y = event.clientY;
+  }
+  function onKey(event) {
+    if (event.key === 'Escape') stop();
+  }
+
+  function start() {
+    if (playing) return;
+    playing = true;
+    // Enter from just under the Play button.
+    const r = button.getBoundingClientRect();
+    knight.x = r.left + r.width / 2;
+    knight.y = Math.min(window.innerHeight - 20, r.bottom + KNIGHT.frameH * scale() + 12);
+    knight.facing = 1;
+    target.x = knight.x;
+    target.y = knight.y;
+
+    canvas = document.createElement('canvas');
+    canvas.className = 'knight-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    ctx = canvas.getContext('2d');
+    document.body.appendChild(canvas);
+    resize();
+
+    hud = document.createElement('div');
+    hud.className = 'knight-hud';
+    hud.innerHTML = '<span></span><button type="button"></button>';
+    hud.querySelector('button').addEventListener('click', stop);
+    document.body.appendChild(hud);
+
+    bubble = document.createElement('div');
+    bubble.className = 'knight-bubble';
+    bubble.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bubble);
+    bubbleTimer = 3;
+
+    document.body.classList.add('knight-on');
+    setLabels();
+    window.addEventListener('pointermove', onPointer, { passive: true });
+    window.addEventListener('pointerdown', onPointer, { passive: true });
+    window.addEventListener('resize', resize);
+    document.addEventListener('keydown', onKey);
+    last = performance.now();
+    raf = window.requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    if (!playing) return;
+    playing = false;
+    window.cancelAnimationFrame(raf);
+    window.removeEventListener('pointermove', onPointer);
+    window.removeEventListener('pointerdown', onPointer);
+    window.removeEventListener('resize', resize);
+    document.removeEventListener('keydown', onKey);
+    [canvas, hud, bubble].forEach((el) => el?.remove());
+    canvas = ctx = hud = bubble = null;
+    dust.length = 0;
+    lastDrawKey = '';
+    document.body.classList.remove('knight-on');
+    setLabels();
+    button.focus({ preventScroll: true });
+  }
+
+  button.addEventListener('click', () => {
+    if (playing) { stop(); return; }
+    if (sprite) { start(); return; }
+    // First press: fetch the sprite sheet, then start.
+    const img = new Image();
+    img.onload = () => { sprite = img; start(); };
+    img.src = KNIGHT.sprite;
+  });
+
+  setLabels();
+  onLanguageChange(setLabels);
+})();
+
 /* ---------- Visitor stats (GoatCounter) - off until a code is set ----------
    GoatCounter (goatcounter.com) is a free, open-source counter for
    personal sites: no cookies, no personal data, no consent banner

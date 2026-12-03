@@ -212,6 +212,34 @@ em{
 .home-hero .hero-text{max-width:30em;color:var(--text-read);font-size:var(--text-lead);line-height:1.6;margin-bottom:26px}
 .hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;row-gap:14px}
 .hero-actions .button{flex:0 1 auto}
+.button-play{
+  gap:10px;justify-content:center;cursor:pointer;font-family:inherit;
+  background:transparent;color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;
+}
+.button-play:hover,.button-play[aria-pressed="true"]{border-color:var(--ink);box-shadow:var(--glow-silver)}
+.button-play:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Knight minigame - a canvas over the whole window that never catches
+   clicks, so every link and button still works while he walks. */
+.knight-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;image-rendering:pixelated}
+.knight-bubble{
+  position:fixed;left:0;top:0;z-index:9;pointer-events:none;max-width:220px;
+  padding:8px 11px;background:#F3F4F6;color:#0A0A0A;border:2px solid #0A0A0A;
+  font:500 .75rem/1.35 "DM Mono",monospace;box-shadow:3px 3px 0 rgba(0,0,0,.6);
+}
+.knight-bubble::after{content:"";position:absolute;left:50%;bottom:-8px;width:10px;height:10px;margin-left:-5px;background:#F3F4F6;border-right:2px solid #0A0A0A;border-bottom:2px solid #0A0A0A;transform:rotate(45deg)}
+.knight-hud{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;
+  display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);
+  padding:8px 8px 8px 16px;background:#0E0E10;border:1px solid var(--line-strong);box-shadow:0 12px 30px rgba(0,0,0,.6);
+  font:500 .75rem/1.4 "DM Mono",monospace;color:var(--text-read);
+}
+.knight-hud button{
+  flex-shrink:0;min-height:36px;padding:0 14px;cursor:pointer;
+  font:700 .8125rem Manrope,Arial,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line-strong);
+}
+.knight-hud button:hover{border-color:var(--ink)}
+@media(max-width:600px){.knight-hud{left:12px;right:12px;transform:none;max-width:none}}
 
 .home-featured{padding:0 max(5vw, env(safe-area-inset-right)) 10vh max(5vw, env(safe-area-inset-left))}
 .home-featured-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:26px;border-top:1px solid var(--line);padding-top:28px}
@@ -593,6 +621,7 @@ a.tool-link:hover,a.tool-link:focus-visible{border-color:rgba(255,255,255,.55);b
   :root{--header-h:58px}
   .home-hero h1{font-size:clamp(30px,9vw,44px)}
   .hero-actions .button{width:100%;justify-content:space-between}
+  .hero-actions .button-play{justify-content:center}
   .work-intro h1,.work-intro h2{font-size:clamp(24px,7vw,32px)}
   .tab-btn{font-size:.75rem;padding:10px 12px}
   .about-solo h1,.about-solo h2{font-size:clamp(26px,7.5vw,34px)}
