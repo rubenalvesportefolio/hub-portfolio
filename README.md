@@ -514,6 +514,30 @@ to Komplexo's Instagram profile, the original 1080×1920 story exports
 (sharper - save them over the `story-*.webp` files, same names), and
 the December results from Instagram Insights.
 
+**Protection.** The Komplexo images are deliberately hard to copy
+(Ruben keeps the original exports private). Nothing on the web can truly
+stop a screenshot, so the aim is to make it annoying enough that people
+give up:
+
+- Only low-resolution copies are online (stories 444×792), each with a
+  faint tiled "© RÚBEN ALVES · KOMPLEXO" watermark baked in (made from
+  the PDF crops; the script is not part of the site).
+- Any element with the `protect` class gets an invisible shield over
+  its image, so right-click "Save image", dragging to the desktop and
+  long-press save on phones get nothing; right-click is also blocked on
+  it and on it in the lightbox. Text on the page can still be copied.
+- While a screenshot shortcut is held (Cmd+Shift on a Mac, Win+Shift or
+  Print Screen on Windows) and whenever the window is in the background
+  (e.g. a screenshot app took focus), every protected image is blurred.
+- Ctrl/Cmd+S and Ctrl/Cmd+P are blocked on that page, and protected
+  images print blank.
+- `<meta name="robots" content="noimageindex">` keeps the page's images
+  out of Google Images.
+
+Phone screenshots can't be detected - that's what the watermark and low
+resolution are for. The code is "Image protection" in `script.js`;
+remove the `protect` class from an element to switch it off there.
+
 Any image inside an element with the `case-zoom` class opens in the
 lightbox (thumbnail in `src`, full size in `data-full`); the page needs
 the same lightbox markup as `project.html`. `npm run validate` checks

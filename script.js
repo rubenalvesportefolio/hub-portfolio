@@ -1389,6 +1389,7 @@ if (galleryGrid) {
     // Gallery tiles show a thumbnail but zoom to the full-size file.
     lightboxImg.src = img.dataset.full || img.src;
     lightboxImg.alt = img.alt || '';
+    lightbox.classList.toggle('is-protected', Boolean(img.closest('.protect')));
     const several = images.length > 1;
     prevBtn.hidden = !several;
     nextBtn.hidden = !several;
@@ -1413,7 +1414,9 @@ if (galleryGrid) {
   const isOpen = () => lightbox.classList.contains('open');
 
   document.addEventListener('click', (e) => {
-    const clickedImg = e.target.closest(ZOOMABLE);
+    // On protected images (.protect) the click lands on the invisible
+    // shield laid over the picture, so look for the image beside it.
+    const clickedImg = e.target.closest(ZOOMABLE) || e.target.closest('.case-zoom')?.querySelector('img');
     if (clickedImg) openLightbox(clickedImg);
   });
 
@@ -1441,6 +1444,78 @@ if (galleryGrid) {
     if (Math.abs(dx) > 45) show(index + (dx < 0 ? 1 : -1));
     startX = null;
   });
+})();
+
+/* ---------- Image protection (class "protect") ----------
+   For client work that shouldn't be easy to copy (the Komplexo stories).
+   Nothing on the web can truly stop a screenshot - the point is to make
+   it annoying enough that people give up. Put class="protect" on the
+   element around an <img> and it gets:
+     - an invisible shield over the picture, so "Save image as", drag to
+       the desktop and long-press save (phones) get nothing;
+     - right-click blocked on it (and on it in the lightbox);
+     - a blur over every protected image while a screenshot shortcut is
+       held (Cmd+Shift on a Mac, Win+Shift / Print Screen on Windows) and
+       while the window is in the background (e.g. a screenshot app);
+     - Ctrl/Cmd+S and Ctrl/Cmd+P blocked on that page, and blank images
+       if it's printed anyway.
+   The real protection is that only low-resolution, watermarked copies
+   are ever put online. */
+(function protectImages() {
+  const items = document.querySelectorAll('.protect');
+  if (!items.length) return;
+  const root = document.documentElement;
+  root.classList.add('has-protected');
+
+  items.forEach((el) => {
+    const shield = document.createElement('span');
+    shield.className = 'protect-shield';
+    shield.setAttribute('aria-hidden', 'true');
+    el.appendChild(shield);
+    el.querySelectorAll('img').forEach((img) => img.setAttribute('draggable', 'false'));
+  });
+
+  const guarded = (target) => target instanceof Element && target.closest('.protect, .lightbox.is-protected');
+  ['contextmenu', 'dragstart'].forEach((type) => {
+    document.addEventListener(type, (event) => {
+      if (guarded(event.target)) event.preventDefault();
+    });
+  });
+
+  let timer = 0;
+  const shieldUp = (ms) => {
+    root.classList.add('shield-up');
+    window.clearTimeout(timer);
+    if (ms) timer = window.setTimeout(() => root.classList.remove('shield-up'), ms);
+  };
+  const shieldDown = () => {
+    window.clearTimeout(timer);
+    root.classList.remove('shield-up');
+  };
+
+  document.addEventListener('keydown', (event) => {
+    const mod = event.metaKey || event.ctrlKey;
+    const key = event.key.toLowerCase();
+    if (mod && (key === 's' || key === 'p')) {
+      event.preventDefault();
+      return;
+    }
+    // Screenshot shortcuts: Cmd+Shift(+3/4/5) on Mac, Win+Shift+S on Windows.
+    if ((event.metaKey && event.shiftKey) || (event.ctrlKey && event.shiftKey)) shieldUp();
+    if (key === 'printscreen') shieldUp(1500);
+  });
+  document.addEventListener('keyup', (event) => {
+    if (event.key.toLowerCase() === 'printscreen') {
+      shieldUp(1500);
+      // Best effort: replace what the screenshot put on the clipboard.
+      navigator.clipboard?.writeText('').catch(() => {});
+      return;
+    }
+    if (!event.metaKey && !event.shiftKey && !event.ctrlKey) window.setTimeout(shieldDown, 400);
+  });
+  window.addEventListener('blur', () => shieldUp());
+  window.addEventListener('focus', shieldDown);
+  document.addEventListener('visibilitychange', () => (document.hidden ? shieldUp() : shieldDown()));
 })();
 
 /* ---------- Knight minigame (homepage "Play" button) ----------

@@ -718,6 +718,16 @@ body[data-themed] .project-pager{border-top-color:color-mix(in srgb, var(--accen
   .case-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
 }
 
+/* ---------- Image protection (class "protect", see script.js) ---------- */
+.protect{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.protect img{-webkit-user-drag:none;user-select:none}
+.protect-shield{position:absolute;inset:0;z-index:1;cursor:zoom-in}
+.lightbox.is-protected img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+html.shield-up .protect img,html.shield-up .lightbox.is-protected img{filter:blur(22px) brightness(.55);transition:none}
+@media print{
+  html.has-protected .protect img,html.has-protected .lightbox img{visibility:hidden}
+}
+
 /* ---------- Lite mode (html[data-mode="lite"]) ----------
    Chosen from the gear switch (display-mode.js). Everything that makes
    the GPU/CPU work continuously is switched off: no animations or
