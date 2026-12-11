@@ -494,7 +494,11 @@ bordeaux glow, set as a theme on its `<body>`) and numbered sections:
 
 1. The starting point - what the old stories got wrong, as four cards,
    and the two audiences (cocktail bar upstairs, Club downstairs).
-2. Photography - shot on Ruben's phone, edited and cropped to 9:16.
+2. Photography - shot on Ruben's phone and edited; a gallery of 7 of
+   the edited photos used in the posts (4 portrait, then 3 landscape),
+   in `images/work/commissions/komplexo/photos/` (1200 px max, metadata
+   removed, watermarked, with `thumbs/`). Made from his "Fotografias /
+   _Tratadas" folder; the originals stay on his computer.
 3. The system - colours, typefaces and safe zones (an image of that
    page of the content guide).
 4. Four families of stories - 5 example stories each (59 templates in
@@ -510,9 +514,9 @@ client's own - it's only shown as the client badge.
 Material: the stories, the system block and the calendar were cut from
 Ruben's two PDFs ("Guia de conteúdos" and the December calendar), which
 aren't on the site themselves. **Still to add:** the feed posts, a link
-to Komplexo's Instagram profile, the original 1080×1920 story exports
-(sharper - save them over the `story-*.webp` files, same names), and
-the December results from Instagram Insights.
+to Komplexo's Instagram profile and the December results from
+Instagram Insights. (The original story exports stay private on
+purpose - see Protection below.)
 
 **Protection.** The Komplexo images are deliberately hard to copy
 (Ruben keeps the original exports private). Nothing on the web can truly
