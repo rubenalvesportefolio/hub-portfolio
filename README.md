@@ -487,6 +487,38 @@ the Icon Library (linking to Behance) and an Instagram post render
 Library also appears on its own under **Graphic Design**, using the
 same image and link.
 
+**Komplexo** (`commission-komplexo.html`) is a longer *case study* page
+for the social media work for Komplexo Social Club (Castelo Branco),
+ongoing since December 2026. It has its own look (Komplexo rose +
+bordeaux glow, set as a theme on its `<body>`) and numbered sections:
+
+1. The starting point - what the old stories got wrong, as four cards,
+   and the two audiences (cocktail bar upstairs, Club downstairs).
+2. Photography - shot on Ruben's phone, edited and cropped to 9:16.
+3. The system - colours, typefaces and safe zones (an image of that
+   page of the content guide).
+4. Four families of stories - 5 example stories each (59 templates in
+   all), shown as rows of 9:16 cards; swipeable on phones.
+5. The calendar - the December numbers and the calendar page.
+6. Process - the steps every story goes through.
+
+Then a "work in progress" note. Text is in `i18n.js` under `komplexo.*`
+(both languages); images are in `images/work/commissions/komplexo/`
+(each story full size + a `thumbs/` copy). The Komplexo logo is the
+client's own - it's only shown as the client badge.
+
+Material: the stories, the system block and the calendar were cut from
+Ruben's two PDFs ("Guia de conteúdos" and the December calendar), which
+aren't on the site themselves. **Still to add:** the feed posts, a link
+to Komplexo's Instagram profile, the original 1080×1920 story exports
+(sharper - save them over the `story-*.webp` files, same names), and
+the December results from Instagram Insights.
+
+Any image inside an element with the `case-zoom` class opens in the
+lightbox (thumbnail in `src`, full size in `data-full`); the page needs
+the same lightbox markup as `project.html`. `npm run validate` checks
+`data-full` paths too.
+
 ## Languages (EN / PT)
 
 Every page carries an **EN / PT** switch in the header. There's no build

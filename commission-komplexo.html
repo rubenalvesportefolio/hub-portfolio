@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="images/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+  <meta name="description" data-i18n-attr="content:meta.komplexo.desc" content="Social media for Komplexo Social Club, Castelo Branco: photography, an Instagram Stories system and a monthly content calendar, by Ruben Alves.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ruben Alves">
+  <meta property="og:title" content="Komplexo - Ruben Alves">
+  <meta property="og:description" content="Social media for Komplexo Social Club, Castelo Branco: photography, an Instagram Stories system and a monthly content calendar, by Ruben Alves.">
+  <meta property="og:image" content="images/og/komplexo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Komplexo Instagram stories designed by Ruben Alves">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta name="twitter:card" content="summary_large_image">
+  <title data-i18n="meta.komplexo.title">Komplexo - Ruben Alves</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js"></script>
+  <script src="display-mode.js"></script>
+</head>
+<!-- Own look: Komplexo rose + a bordeaux glow (see "theme" in README). -->
+<body data-themed="true" style="--accent:#EDB2A8;--accent-text:#EDB2A8;--accent-ink:#141414;--theme-tint:rgba(139, 69, 70, 0.24)">
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="page-bg" aria-hidden="true">
+    <div class="page-bg-scrim"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" data-i18n-attr="aria-label:nav.aria.brand" aria-label="Homepage">
+      <span class="brand-mark">RA</span>
+      <span>RUBEN ALVES</span>
+    </a>
+    <nav class="nav" data-i18n-attr="aria-label:nav.aria.primary" aria-label="Primary navigation">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="work.html" data-i18n="nav.work">Work</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      <a class="nav-cv wave-cta" href="cv.pdf" download data-i18n="nav.cv">Download CV ↓</a>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:nav.aria.language" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" data-i18n-attr="aria-label:nav.aria.langEn" aria-label="Switch to English" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="pt" data-i18n-attr="aria-label:nav.aria.langPt" aria-label="Mudar para português" aria-pressed="false">PT</button>
+      </div>
+    </nav>
+    <button type="button" class="menu-toggle" data-i18n-attr="aria-label:nav.aria.menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="display-settings">
+      <button type="button" class="settings-toggle" aria-expanded="false" aria-controls="display-panel" data-i18n-attr="aria-label:settings.aria.open" aria-label="Display settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.31-.07.63-.07.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+      </button>
+      <div class="settings-panel" id="display-panel" hidden>
+        <p class="eyebrow" data-i18n="settings.title">Display</p>
+        <div class="mode-row">
+          <span id="mode-switch-label" data-i18n="settings.full">Full experience</span>
+          <button type="button" class="mode-switch" role="switch" aria-checked="true" aria-labelledby="mode-switch-label"><span class="mode-switch-knob"></span></button>
+        </div>
+        <p class="mode-note mode-note-full" data-i18n="settings.note.full">Animations on.</p>
+        <p class="mode-note mode-note-lite" data-i18n="settings.note.lite">Lite mode: no animations - easier on your battery.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="commission-page case-study">
+      <a class="back-link" href="work.html" data-smart-back>← Back to Work</a>
+
+      <p class="eyebrow" data-i18n="komplexo.eyebrow">COMMISSION · SOCIAL MEDIA</p>
+      <h1><span data-i18n="commission.workFor">Work for</span> <em>Komplexo</em></h1>
+
+      <div class="client-badge">
+        <img src="images/work/commissions/komplexo/komplexo-wordmark.png" width="319" height="83" data-i18n-attr="alt:komplexo.logoAlt" alt="Komplexo Social Club logo">
+      </div>
+
+      <div class="commission-body">
+        <p class="case-lead" data-i18n="komplexo.lead">Komplexo is a cocktail social club on Praça de Camões in Castelo Branco, in the historic building many people still know as Património. It has two very different floors: a calm, elegant cocktail bar upstairs and the Club downstairs, with DJ nights. Under its new name it needed to be seen, so I took on its Instagram - photography, a visual system for the stories and a calendar that keeps it posting every day.</p>
+      </div>
+
+      <div class="facts-row case-facts">
+        <div><strong data-i18n="komplexo.facts.client">Client</strong><span data-i18n="komplexo.facts.clientValue">Komplexo Social Club, Castelo Branco</span></div>
+        <div><strong data-i18n="komplexo.facts.role">My role</strong><span data-i18n="komplexo.facts.roleValue">Photography · Story design · Content calendar</span></div>
+        <div><strong data-i18n="komplexo.facts.platform">Platform</strong><span data-i18n="komplexo.facts.platformValue">Instagram - stories and feed posts</span></div>
+        <div><strong data-i18n="komplexo.facts.status">Status</strong><span data-i18n="komplexo.facts.statusValue">Ongoing, since December 2026</span></div>
+      </div>
+
+      <section class="case-block" aria-labelledby="k-s1">
+        <p class="eyebrow" data-i18n="komplexo.s1.eyebrow">01 — THE STARTING POINT</p>
+        <h2 id="k-s1" data-i18n="komplexo.s1.title">What was there before</h2>
+        <p data-i18n="komplexo.s1.text">The old posts barely showed the space or the cocktails, and no two looked alike. Before designing anything, I listed what was getting in the way:</p>
+        <div class="case-cards">
+          <div><h3 data-i18n="komplexo.s1.c1t">No shared identity</h3><p data-i18n="komplexo.s1.c1d">Every post used different fonts, colours and versions of the logo.</p></div>
+          <div><h3 data-i18n="komplexo.s1.c2t">Visible mistakes</h3><p data-i18n="komplexo.s1.c2d">Typos such as «Castelo Branoo» and «Afther Christmas» had gone out in published stories.</p></div>
+          <div><h3 data-i18n="komplexo.s1.c3t">Text cut off</h3><p data-i18n="komplexo.s1.c3d">Titles ran off the image, and Instagram's own buttons covered key information.</p></div>
+          <div><h3 data-i18n="komplexo.s1.c4t">Too much text</h3><p data-i18n="komplexo.s1.c4d">Whole menus in a story that lasts a few seconds - the price, which is what people decide on, got lost.</p></div>
+        </div>
+        <p data-i18n="komplexo.s1.audiences">And one brand had to speak to two very different crowds: people who come for a quiet cocktail in an elegant room, and people who head down to the Club to dance until 6 am.</p>
+      </section>
+
+      <section class="case-block" aria-labelledby="k-s2">
+        <p class="eyebrow" data-i18n="komplexo.s2.eyebrow">02 — PHOTOGRAPHY</p>
+        <h2 id="k-s2" data-i18n="komplexo.s2.title">Showing the space for the first time</h2>
+        <p data-i18n="komplexo.s2.text">I photographed the bar, the Club and the cocktails myself, on my phone. Every photo is shot vertically, without flash and with free space for text, then edited for light, colour and sharpness and cropped to 9:16, so it drops straight into a story.</p>
+      </section>
+
+      <section class="case-block" aria-labelledby="k-s3">
+        <p class="eyebrow" data-i18n="komplexo.s3.eyebrow">03 — THE SYSTEM</p>
+        <h2 id="k-s3" data-i18n="komplexo.s3.title">What never changes</h2>
+        <p data-i18n="komplexo.s3.text">Komplexo's existing logo set the colours: creme, black, bordeaux, sage and rose. The Club downstairs needed an energy of its own, so I added Club Blue and a neon look for that floor only. Two typefaces do all the work - Instrument Serif for titles, Archivo Expanded for dates and practical information - and every story keeps its essentials inside Instagram's safe zones, with the logo, address and WhatsApp always there.</p>
+        <figure class="case-figure case-zoom">
+          <img src="images/work/commissions/komplexo/thumbs/guide-base.webp" data-full="images/work/commissions/komplexo/guide-base.webp" width="1200" height="379" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.s3.alt" alt="The shared base of the system: six brand colours, two typefaces and the safe zones of a 1080×1920 story">
+          <figcaption data-i18n="komplexo.s3.caption">From the content guide I wrote for Komplexo (in Portuguese). Click to enlarge.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-block" aria-labelledby="k-s4">
+        <p class="eyebrow" data-i18n="komplexo.s4.eyebrow">04 — FOUR FAMILIES</p>
+        <h2 id="k-s4" data-i18n="komplexo.s4.title">One kind of story for each moment</h2>
+        <p data-i18n="komplexo.s4.text">59 story templates in four families. Each family has its own colour and its own rules, so followers learn to read a story at a glance. Click any story to see it larger.</p>
+      <div class="case-family">
+        <div class="case-family-head">
+          <span class="case-chip" style="--chip:#8B4546;--chip-ink:#EEEDE2" aria-hidden="true">A</span>
+          <h3 data-i18n="komplexo.famA.name">Dinners and food</h3>
+          <span class="case-count" data-i18n="komplexo.famA.count">15 templates</span>
+        </div>
+        <p data-i18n="komplexo.famA.text">Christmas menus, company dinners and buffets. A light background and a photo of the room; the price is always the biggest thing after the title. Posted a week ahead, with a reminder two days before.</p>
+        <div class="story-row">
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-a1.webp" data-full="images/work/commissions/komplexo/story-a1.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famA.alt" alt="Komplexo story: dinners and food"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-a2.webp" data-full="images/work/commissions/komplexo/story-a2.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famA.alt" alt="Komplexo story: dinners and food"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-a3.webp" data-full="images/work/commissions/komplexo/story-a3.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famA.alt" alt="Komplexo story: dinners and food"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-a4.webp" data-full="images/work/commissions/komplexo/story-a4.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famA.alt" alt="Komplexo story: dinners and food"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-a5.webp" data-full="images/work/commissions/komplexo/story-a5.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famA.alt" alt="Komplexo story: dinners and food"></figure>
+        </div>
+      </div>
+      <div class="case-family">
+        <div class="case-family-head">
+          <span class="case-chip" style="--chip:#2B1FD1;--chip-ink:#EEEDE2" aria-hidden="true">B</span>
+          <h3 data-i18n="komplexo.famB.name">Club nights (floor -1)</h3>
+          <span class="case-count" data-i18n="komplexo.famB.count">22 templates</span>
+        </div>
+        <p data-i18n="komplexo.famB.text">DJ nights, house and techno, live music and themed parties. Dark backgrounds, neon blue and rose, and the boldest formats - a ticket, an LED panel, an arcade screen. Line-up, time and entry price always visible. A teaser three days before and a story on the night.</p>
+        <div class="story-row">
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-b1.webp" data-full="images/work/commissions/komplexo/story-b1.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famB.alt" alt="Komplexo story: a Club night"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-b2.webp" data-full="images/work/commissions/komplexo/story-b2.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famB.alt" alt="Komplexo story: a Club night"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-b3.webp" data-full="images/work/commissions/komplexo/story-b3.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famB.alt" alt="Komplexo story: a Club night"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-b4.webp" data-full="images/work/commissions/komplexo/story-b4.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famB.alt" alt="Komplexo story: a Club night"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-b5.webp" data-full="images/work/commissions/komplexo/story-b5.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famB.alt" alt="Komplexo story: a Club night"></figure>
+        </div>
+      </div>
+      <div class="case-family">
+        <div class="case-family-head">
+          <span class="case-chip" style="--chip:#EDB2A8;--chip-ink:#141414" aria-hidden="true">C</span>
+          <h3 data-i18n="komplexo.famC.name">Open tonight</h3>
+          <span class="case-count" data-i18n="komplexo.famC.count">14 templates</span>
+        </div>
+        <p data-i18n="komplexo.famC.text">The everyday story for opening days without an event: little text, a lot of atmosphere, a reminder that Komplexo is open. Posted in the late afternoon, rotating templates so none repeats in the same week.</p>
+        <div class="story-row">
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-c1.webp" data-full="images/work/commissions/komplexo/story-c1.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famC.alt" alt="Komplexo story: open tonight"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-c2.webp" data-full="images/work/commissions/komplexo/story-c2.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famC.alt" alt="Komplexo story: open tonight"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-c3.webp" data-full="images/work/commissions/komplexo/story-c3.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famC.alt" alt="Komplexo story: open tonight"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-c4.webp" data-full="images/work/commissions/komplexo/story-c4.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famC.alt" alt="Komplexo story: open tonight"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-c5.webp" data-full="images/work/commissions/komplexo/story-c5.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famC.alt" alt="Komplexo story: open tonight"></figure>
+        </div>
+      </div>
+      <div class="case-family">
+        <div class="case-family-head">
+          <span class="case-chip" style="--chip:#EEEDE2;--chip-ink:#141414" aria-hidden="true">D</span>
+          <h3 data-i18n="komplexo.famD.name">Calendar and special dates</h3>
+          <span class="case-count" data-i18n="komplexo.famD.count">8 templates</span>
+        </div>
+        <p data-i18n="komplexo.famD.text">The month's agenda, posted on the 1st and again mid-month, plus the big nights such as New Year's Eve. It gives the account its rhythm - people learn to look for it.</p>
+        <div class="story-row">
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-d1.webp" data-full="images/work/commissions/komplexo/story-d1.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famD.alt" alt="Komplexo story: agenda and special dates"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-d2.webp" data-full="images/work/commissions/komplexo/story-d2.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famD.alt" alt="Komplexo story: agenda and special dates"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-d3.webp" data-full="images/work/commissions/komplexo/story-d3.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famD.alt" alt="Komplexo story: agenda and special dates"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-d4.webp" data-full="images/work/commissions/komplexo/story-d4.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famD.alt" alt="Komplexo story: agenda and special dates"></figure>
+          <figure class="story-card case-zoom"><img src="images/work/commissions/komplexo/thumbs/story-d5.webp" data-full="images/work/commissions/komplexo/story-d5.webp" width="300" height="535" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.famD.alt" alt="Komplexo story: agenda and special dates"></figure>
+        </div>
+      </div>
+      </section>
+
+      <section class="case-block" aria-labelledby="k-s5">
+        <p class="eyebrow" data-i18n="komplexo.s5.eyebrow">05 — THE CALENDAR</p>
+        <h2 id="k-s5" data-i18n="komplexo.s5.title">Komplexo in stories, every day</h2>
+        <p data-i18n="komplexo.s5.text">The month is planned in advance. Every opening day gets a story, every event gets a teaser and a story on the night, dinners are announced a week ahead, and closed days show photos from the night before. Each kind of story has its time: 1 pm for teasers, 6 pm for "open tonight", 7 pm on event nights.</p>
+        <div class="case-stats">
+          <div><strong>22</strong><span data-i18n="komplexo.s5.days">days with a story</span></div>
+          <div><strong>33</strong><span data-i18n="komplexo.s5.stories">stories in the month</span></div>
+          <div><strong>15</strong><span data-i18n="komplexo.s5.open">opening days</span></div>
+          <div><strong>5</strong><span data-i18n="komplexo.s5.events">events</span></div>
+        </div>
+        <figure class="case-figure case-figure-tall case-zoom">
+          <img src="images/work/commissions/komplexo/thumbs/calendar.webp" data-full="images/work/commissions/komplexo/calendar.webp" width="900" height="1073" loading="lazy" decoding="async" data-i18n-attr="alt:komplexo.s5.alt" alt="The December story calendar for Komplexo, day by day">
+          <figcaption data-i18n="komplexo.s5.caption">The calendar for 10-31 December (in Portuguese). Click to enlarge.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-block" aria-labelledby="k-s6">
+        <p class="eyebrow" data-i18n="komplexo.s6.eyebrow">06 — PROCESS</p>
+        <h2 id="k-s6" data-i18n="komplexo.s6.title">How each story is made</h2>
+        <p data-i18n="komplexo.s6.text">I started with five designs and refined them, version by version, until they carried what Komplexo is - then built the rest of the system once the owner approved them. Since then, every story follows the same steps:</p>
+        <ol class="case-steps">
+          <li data-i18n="komplexo.s6.step1">Gather the information: agenda, menus, line-ups, opening hours.</li>
+          <li data-i18n="komplexo.s6.step2">Photograph the space and the nights.</li>
+          <li data-i18n="komplexo.s6.step3">Edit the photo: light, colour, sharpness and a 9:16 crop.</li>
+          <li data-i18n="komplexo.s6.step4">Pick the right family and template for the moment.</li>
+          <li data-i18n="komplexo.s6.step5">Lay it out on the shared base.</li>
+          <li data-i18n="komplexo.s6.step6">Check dates, artists' names, spelling, safe zones and legibility on a phone, then export as PNG 1080×1920.</li>
+          <li data-i18n="komplexo.s6.step7">Publish following the month's calendar.</li>
+        </ol>
+      </section>
+
+      <div class="case-status">
+        <p class="eyebrow" data-i18n="komplexo.status.eyebrow">WORK IN PROGRESS</p>
+        <p data-i18n="komplexo.status.text">Stories have been going out since December 2026. Feed posts and the first month's results from Instagram Insights will be added here.</p>
+      </div>
+
+      <div class="commission-actions">
+        <a class="button button-light" href="work.html" data-smart-back>← Back to Work</a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <a class="back-link" href="work.html" data-smart-back>← Back to Work</a>
+      <div>
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="about.html" data-i18n="nav.about">About</a>
+        <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" data-lightbox>
+    <button type="button" class="lightbox-close" data-lightbox-close data-i18n-attr="aria-label:project.lightbox.close" aria-label="Close">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev hidden data-i18n-attr="aria-label:project.lightbox.prev" aria-label="Previous image">‹</button>
+    <img data-lightbox-img src="data:," alt="">
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next hidden data-i18n-attr="aria-label:project.lightbox.next" aria-label="Next image">›</button>
+    <p class="lightbox-counter" data-lightbox-counter hidden aria-live="polite"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

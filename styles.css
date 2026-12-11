@@ -672,6 +672,52 @@ body[data-themed] .project-pager{border-top-color:color-mix(in srgb, var(--accen
   .commission-page.layout-cinematic .project-detail-info > .project-date-block{margin-top:26px}
 }
 
+/* ---------- Case study page (commission-komplexo.html) ----------
+   A longer commission page: numbered sections, problem cards, rows of
+   9:16 stories (they open in the lightbox), big stat numbers and steps.
+   Colours come from the page's own theme (--accent / --accent-text). */
+.case-study .case-lead{font-size:var(--text-lead)}
+.case-facts{margin:38px 0 0;max-width:none}
+.case-block{margin-top:72px;padding-top:42px;border-top:1px solid var(--line)}
+.commission-page .case-block > h2{font-size:clamp(26px,3vw,42px);margin-bottom:18px}
+.case-block > p:not(.eyebrow),.case-family > p{color:var(--text-read);font-size:var(--text-body);line-height:1.7;max-width:var(--measure);margin:0 0 1.1em}
+.case-block > .eyebrow{color:var(--accent-text,var(--muted))}
+.case-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0 30px}
+.case-cards > div{padding:18px 18px 16px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-top:2px solid var(--accent,var(--ink))}
+.case-cards h3{margin:0 0 8px;font-size:1rem;font-weight:700;color:var(--ink)}
+.case-cards p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--text-read)}
+.case-figure{margin:28px 0 0}
+.case-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);cursor:zoom-in}
+.case-figure-tall{max-width:640px}
+.case-figure figcaption{margin-top:10px;font:500 .75rem/1.5 "DM Mono",monospace;color:var(--muted)}
+.case-family{margin-top:48px}
+.case-family-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.case-family-head h3{margin:0;font-size:1.375rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.case-chip{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;font:800 .8125rem Manrope,Arial,sans-serif;background:var(--chip);color:var(--chip-ink)}
+.case-count{font:500 .75rem "DM Mono",monospace;letter-spacing:.06em;color:var(--muted)}
+.story-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:18px}
+.story-card{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0D0D0D;cursor:zoom-in;transition:transform .25s,border-color .25s}
+.story-card img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.story-card:hover{transform:translateY(-4px);border-color:var(--accent,var(--ink))}
+.case-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0 6px;max-width:860px}
+.case-stats strong{display:block;font:400 clamp(44px,5vw,68px)/1 Georgia,serif;color:var(--accent-text,var(--ink))}
+.case-stats span{display:block;margin-top:10px;font:500 .75rem/1.4 "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.case-steps{margin:18px 0 0;padding-left:1.5em;max-width:var(--measure);color:var(--text-read);font-size:var(--text-body);line-height:1.65}
+.case-steps li{margin:.5em 0;padding-left:.35em}
+.case-steps li::marker{color:var(--accent-text,var(--muted));font-weight:700}
+.case-status{margin-top:64px;padding:22px 24px;border:1px dashed var(--line-strong);max-width:760px}
+.case-status .eyebrow{margin-bottom:10px;color:var(--accent-text,var(--muted))}
+.case-status p:last-child{margin:0;color:var(--text-read);font-size:var(--text-body);line-height:1.65}
+@media(max-width:900px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .case-cards{grid-template-columns:1fr}
+  /* Stories become a swipeable row on phones. */
+  .story-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6vw;gap:12px;margin-inline:-6vw;padding:0 6vw 8px;scrollbar-width:none}
+  .story-row::-webkit-scrollbar{display:none}
+  .story-card{flex:0 0 58%;scroll-snap-align:start}
+  .case-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+}
+
 /* ---------- Lite mode (html[data-mode="lite"]) ----------
    Chosen from the gear switch (display-mode.js). Everything that makes
    the GPU/CPU work continuously is switched off: no animations or

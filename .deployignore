@@ -24,3 +24,6 @@ Thumbs.db
 
 # Authoring templates - duplicated into real pages, never published as-is
 /commission-template*.html
+
+# Files the Claude desktop app saves into this folder
+/Claude outputs/

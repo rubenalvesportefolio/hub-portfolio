@@ -408,6 +408,7 @@ const PROJECTS = {
   // than an outside site. The client name is a proper noun, so there's
   // nothing to translate here - the page itself carries the copy.
   commissions: [
+    { title: 'Komplexo', date: '2026-12', tags: ['Social Media', 'Photography', 'Content Strategy'], link: 'commission-komplexo.html', image: 'images/work/commissions/komplexo/komplexo-cover.webp' },
     { title: 'UrbanEyePT', date: '2026-07', tags: ['Graphic Design', '3D Modelling'], link: 'commission-urbaneyept.html', image: 'images/work/commissions/urbaneyept-mosaic.webp' },
   ],
   // One tile per row, full width - set up in styles.css via the
@@ -1376,7 +1377,8 @@ if (galleryGrid) {
   const prevBtn = lightbox.querySelector('[data-lightbox-prev]');
   const nextBtn = lightbox.querySelector('[data-lightbox-next]');
   const counter = lightbox.querySelector('[data-lightbox-counter]');
-  const ZOOMABLE = '[data-project-cover-wrap] img:not(.video-poster):not([hidden]), .project-gallery-item img';
+  // .case-zoom: images on case-study pages such as commission-komplexo.html.
+  const ZOOMABLE = '[data-project-cover-wrap] img:not(.video-poster):not([hidden]), .project-gallery-item img, .case-zoom img';
 
   let images = [];
   let index = 0;
