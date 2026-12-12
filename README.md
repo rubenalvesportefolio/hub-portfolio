@@ -503,8 +503,13 @@ bordeaux glow, set as a theme on its `<body>`) and numbered sections:
    page of the content guide).
 4. Four families of stories - 5 example stories each (59 templates in
    all), shown as rows of 9:16 cards; swipeable on phones.
-5. The calendar - the December numbers and the calendar page.
-6. Process - the steps every story goes through.
+5. The feed - the 27 December feed posts as an Instagram profile grid
+   (3 columns, 3:4, newest first), cut from screenshots of the test
+   account Ruben previewed the month on; text beside it on desktop.
+   Images in `images/work/commissions/komplexo/feed/` (watermarked,
+   protected, no lightbox - they're grid-size only).
+6. The calendar - the December numbers and the calendar page.
+7. Process - the steps every story goes through.
 
 Then a "work in progress" note. Text is in `i18n.js` under `komplexo.*`
 (both languages); images are in `images/work/commissions/komplexo/`
@@ -513,8 +518,8 @@ client's own - it's only shown as the client badge.
 
 Material: the stories, the system block and the calendar were cut from
 Ruben's two PDFs ("Guia de conteúdos" and the December calendar), which
-aren't on the site themselves. **Still to add:** the feed posts, a link
-to Komplexo's Instagram profile and the December results from
+aren't on the site themselves. **Still to add:** a link to
+Komplexo's Instagram profile and the December results from
 Instagram Insights. (The original story exports stay private on
 purpose - see Protection below.)
 
