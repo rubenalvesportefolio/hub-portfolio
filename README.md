@@ -518,9 +518,10 @@ client's own - it's only shown as the client badge.
 
 Material: the stories, the system block and the calendar were cut from
 Ruben's two PDFs ("Guia de conteúdos" and the December calendar), which
-aren't on the site themselves. **Still to add:** a link to
-Komplexo's Instagram profile and the December results from
-Instagram Insights. (The original story exports stay private on
+aren't on the site themselves. The page ends with a "See Komplexo
+on Instagram" button (instagram.com/komplexo.socialclub). **Still to
+add:** results from Instagram Insights, once there are 1-3 months to
+compare. (The original story exports stay private on
 purpose - see Protection below.)
 
 **Protection.** The Komplexo images are deliberately hard to copy
