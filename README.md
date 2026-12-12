@@ -487,6 +487,72 @@ the Icon Library (linking to Behance) and an Instagram post render
 Library also appears on its own under **Graphic Design**, using the
 same image and link.
 
+**Komplexo** (`commission-komplexo.html`) is a longer *case study* page
+for the social media work for Komplexo Social Club (Castelo Branco),
+ongoing since December 2026. It has its own look (Komplexo rose +
+bordeaux glow, set as a theme on its `<body>`) and numbered sections:
+
+1. The starting point - what the old stories got wrong, as four cards,
+   and the two audiences (cocktail bar upstairs, Club downstairs).
+2. Photography - shot on Ruben's phone and edited; a gallery of 7 of
+   the edited photos used in the posts (4 portrait, then 3 landscape),
+   in `images/work/commissions/komplexo/photos/` (1200 px max, metadata
+   removed, watermarked, with `thumbs/`). Made from his "Fotografias /
+   _Tratadas" folder; the originals stay on his computer.
+3. The system - colours, typefaces and safe zones (an image of that
+   page of the content guide).
+4. Four families of stories - 5 example stories each (59 templates in
+   all), shown as rows of 9:16 cards; swipeable on phones.
+5. The feed - the 27 December feed posts as an Instagram profile grid
+   (3 columns, 3:4, newest first), cut from screenshots of the test
+   account Ruben previewed the month on; text beside it on desktop.
+   Images in `images/work/commissions/komplexo/feed/` (watermarked,
+   protected, no lightbox - they're grid-size only).
+6. The calendar - the December numbers and the calendar page.
+7. Process - the steps every story goes through.
+
+Then a "work in progress" note. Text is in `i18n.js` under `komplexo.*`
+(both languages); images are in `images/work/commissions/komplexo/`
+(each story full size + a `thumbs/` copy). The Komplexo logo is the
+client's own - it's only shown as the client badge.
+
+Material: the stories, the system block and the calendar were cut from
+Ruben's two PDFs ("Guia de conteúdos" and the December calendar), which
+aren't on the site themselves. The page ends with a "See Komplexo
+on Instagram" button (instagram.com/komplexo.socialclub). **Still to
+add:** results from Instagram Insights, once there are 1-3 months to
+compare. (The original story exports stay private on
+purpose - see Protection below.)
+
+**Protection.** The Komplexo images are deliberately hard to copy
+(Ruben keeps the original exports private). Nothing on the web can truly
+stop a screenshot, so the aim is to make it annoying enough that people
+give up:
+
+- Only low-resolution copies are online (stories 444×792), each with a
+  faint tiled "© RÚBEN ALVES · KOMPLEXO" watermark baked in (made from
+  the PDF crops; the script is not part of the site).
+- Any element with the `protect` class gets an invisible shield over
+  its image, so right-click "Save image", dragging to the desktop and
+  long-press save on phones get nothing; right-click is also blocked on
+  it and on it in the lightbox. Text on the page can still be copied.
+- While a screenshot shortcut is held (Cmd+Shift on a Mac, Win+Shift or
+  Print Screen on Windows) and whenever the window is in the background
+  (e.g. a screenshot app took focus), every protected image is blurred.
+- Ctrl/Cmd+S and Ctrl/Cmd+P are blocked on that page, and protected
+  images print blank.
+- `<meta name="robots" content="noimageindex">` keeps the page's images
+  out of Google Images.
+
+Phone screenshots can't be detected - that's what the watermark and low
+resolution are for. The code is "Image protection" in `script.js`;
+remove the `protect` class from an element to switch it off there.
+
+Any image inside an element with the `case-zoom` class opens in the
+lightbox (thumbnail in `src`, full size in `data-full`); the page needs
+the same lightbox markup as `project.html`. `npm run validate` checks
+`data-full` paths too.
+
 ## Languages (EN / PT)
 
 Every page carries an **EN / PT** switch in the header. There's no build
