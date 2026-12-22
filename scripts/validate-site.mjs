@@ -87,8 +87,9 @@ for (const page of pages) {
   // Blank out comments but keep offsets so line numbers stay correct.
   const html = raw.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
 
-  // data-full: the full-size image a lightbox opens from a thumbnail.
-  for (const m of html.matchAll(/\b(href|src|data-full)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+  // data-full: the full-size image a lightbox opens from a thumbnail;
+  // poster: the still a <video> shows before it plays.
+  for (const m of html.matchAll(/\b(href|src|data-full|poster)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
     const url = (m[2] ?? m[3]).trim();
     const line = lineAt(html, m.index);
     if (!url || url.startsWith('#')) continue; // e.g. <img src=""> filled in by script.js

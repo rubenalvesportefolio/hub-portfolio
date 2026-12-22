@@ -408,7 +408,7 @@ const PROJECTS = {
   // than an outside site. The client name is a proper noun, so there's
   // nothing to translate here - the page itself carries the copy.
   commissions: [
-    { title: 'Komplexo', date: '2026-12', tags: ['Social Media', 'Photography', 'Content Strategy'], link: 'commission-komplexo.html', image: 'images/work/commissions/komplexo/komplexo-cover.webp' },
+    { title: 'Komplexo', date: '2026-12', tags: ['Social Media', 'Photography', 'Content Strategy', 'Video Editing'], link: 'commission-komplexo.html', image: 'images/work/commissions/komplexo/komplexo-cover.webp' },
     { title: 'UrbanEyePT', date: '2026-07', tags: ['Graphic Design', '3D Modelling'], link: 'commission-urbaneyept.html', image: 'images/work/commissions/urbaneyept-mosaic.webp' },
   ],
   // One tile per row, full width - set up in styles.css via the
@@ -1463,7 +1463,7 @@ if (galleryGrid) {
    are ever put online. */
 (function protectImages() {
   const items = document.querySelectorAll('.protect');
-  if (!items.length) return;
+  if (!items.length && !document.querySelector('.protect-video')) return;
   const root = document.documentElement;
   root.classList.add('has-protected');
 
@@ -1475,7 +1475,9 @@ if (galleryGrid) {
     el.querySelectorAll('img').forEach((img) => img.setAttribute('draggable', 'false'));
   });
 
-  const guarded = (target) => target instanceof Element && target.closest('.protect, .lightbox.is-protected');
+  // .protect-video: videos keep their own controls, so no shield - just no
+  // right-click menu (no "Save video as") and the same blur.
+  const guarded = (target) => target instanceof Element && target.closest('.protect, .protect-video, .lightbox.is-protected');
   ['contextmenu', 'dragstart'].forEach((type) => {
     document.addEventListener(type, (event) => {
       if (guarded(event.target)) event.preventDefault();
