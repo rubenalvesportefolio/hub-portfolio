@@ -487,42 +487,40 @@ the Icon Library (linking to Behance) and an Instagram post render
 Library also appears on its own under **Graphic Design**, using the
 same image and link.
 
-**Komplexo** (`commission-komplexo.html`) is a longer *case study* page
+**Komplexo** (`commission-komplexo.html`) is a long *case study* page
 for the social media work for Komplexo Social Club (Castelo Branco),
 ongoing since December 2026. It has its own look (Komplexo rose +
 bordeaux glow, set as a theme on its `<body>`) and numbered sections:
 
-1. The starting point - what the old stories got wrong, as four cards,
-   and the two audiences (cocktail bar upstairs, Club downstairs).
-2. Photography - shot on Ruben's phone and edited; a gallery of 7 of
-   the edited photos used in the posts (4 portrait, then 3 landscape),
-   in `images/work/commissions/komplexo/photos/` (1200 px max, metadata
-   removed, watermarked, with `thumbs/`). Made from his "Fotografias /
-   _Tratadas" folder; the originals stay on his computer.
-3. The system - colours, typefaces and safe zones (an image of that
-   page of the content guide).
-4. Four families of stories - 5 example stories each (59 templates in
-   all), shown as rows of 9:16 cards; swipeable on phones.
-5. The feed - the 27 December feed posts as an Instagram profile grid
-   (3 columns, 3:4, newest first), cut from screenshots of the test
-   account Ruben previewed the month on; text beside it on desktop.
-   Images in `images/work/commissions/komplexo/feed/` (watermarked,
-   protected, no lightbox - they're grid-size only).
-6. The calendar - the December numbers and the calendar page.
-7. Process - the steps every story goes through.
+1. The starting point - what the old stories got wrong (four cards) and
+   the different audiences.
+2. Photography - the two shoots (17 and 19 Dec), the image-quality work
+   and a gallery of 7 edited photos used in the posts (`photos/`).
+3. The system - palette, type, the standard layout and safe zones, with
+   the "base comum" page of the content guide.
+4. Selected stories - six stories with the idea behind each (X56, X53c,
+   X61, X57, M01, H02; `selected/`), as Ruben's Komplexo README suggests.
+5. Story families - A, B, C, D and G (notices), 5 stories each
+   (`stories/`), with the real counts (107 finished stories in all).
+6. The feed - the 27 December feed posts as a profile grid (`feed/`) and
+   the 1:1 -> 4:5 decision.
+7. Reels - ESARTuna (16 Dec, with sound, used with the tuna's
+   permission) and Anos 80 (19 Dec, silent on purpose) in `reels/`:
+   540×960 H.264 with a small burned-in credit, muted to start,
+   `controlslist="nodownload"`, no right-click.
+8. The calendar - the December numbers and the calendar page.
+9. Process - three version sequences (X56 headlines, H01 -> H02, the
+   eight DJ Mikas directions; `process/`, chosen one marked) and the
+   steps every story goes through.
 
-Then a "work in progress" note. Text is in `i18n.js` under `komplexo.*`
-(both languages); images are in `images/work/commissions/komplexo/`
-(each story full size + a `thumbs/` copy). The Komplexo logo is the
-client's own - it's only shown as the client badge.
-
-Material: the stories, the system block and the calendar were cut from
-Ruben's two PDFs ("Guia de conteúdos" and the December calendar), which
-aren't on the site themselves. The page ends with a "See Komplexo
-on Instagram" button (instagram.com/komplexo.socialclub). **Still to
+The facts row names the tools honestly, including that the stories were
+built in HTML/CSS with Claude (AI-assisted). Texts are in `i18n.js`
+under `komplexo.*` (PT-PT); every image is a small, watermarked web copy
+made from Ruben's `Komplex_works` folder, whose originals stay on his
+computer. The Komplexo logo is the client's own - only the client badge.
+The page ends with a "See Komplexo on Instagram" button. **Still to
 add:** results from Instagram Insights, once there are 1-3 months to
-compare. (The original story exports stay private on
-purpose - see Protection below.)
+compare.
 
 **Protection.** The Komplexo images are deliberately hard to copy
 (Ruben keeps the original exports private). Nothing on the web can truly
